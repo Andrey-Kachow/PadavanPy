@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Starter Website</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+  <header>
+    <h1>Welcome to My Website</h1>
+  </header>
+
+  <main>
+    <a href="{{ url_for('hello') }}">Reset</a>
+    <p>This layout adapts smoothly to mobile and desktop screens.</p>
+
+    <form style="background: orange;" method="post">
+        <label for="username">Username</label>
+        <input name="username" id="username" required>
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required>
+        <input type="submit" value="Register">
+    </form>
+
+    <form style="background: rgb(0, 255, 76);" method="get">
+        <label for="username">Username</label>
+        <input name="username" id="username" required>
+        <label for="password">Password</label>
+        <input type="password" name="password" id="password" required>
+        <input type="submit" value="Register">
+    </form>
+  </main>
+
+  {% if my_args and my_args.username %}
+  <div style="background: rgb(122, 217, 255);">
+    Username: {{ my_args.username }}
+  </div>
+  <div style="background: rgb(122, 217, 255);">
+    Password: {{ my_args.password }}
+  </div>
+  {% endif %}
+
+  <footer>
+    <p>&copy; 2026 My Website</p>
+  </footer>
+
+</body>
+</html>
